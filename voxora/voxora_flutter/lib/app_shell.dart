@@ -1,9 +1,10 @@
 ﻿import 'package:flutter/material.dart';
 
-import 'core/widgets/gradient_background.dart';
-import 'core/widgets/navigation.dart';
+import 'core/widgets/lav.dart';
 import 'features/game/game_screen.dart';
 import 'features/home/home_screen.dart';
+import 'features/learn/learn_screen.dart';
+import 'features/studio/studio_screen.dart';
 
 class AppShell extends StatefulWidget {
   const AppShell({super.key});
@@ -18,28 +19,25 @@ class _AppShellState extends State<AppShell> {
   void _go(int i) => setState(() => _index = i);
 
   @override
-  Widget build(BuildContext context) {
-    final page = _index == 0
-        ? HomeScreen(onNavigate: _go)
-        : _index == 3
-            ? const PlayScreen()
-            : Center(
-                child: Text('${voxoraDestinations[_index].label} is coming soon'),
-              );
-
-    return Scaffold(
-      body: GradientBackground(
-        child: Stack(
-          children: [
-            Positioned.fill(child: SafeArea(child: page)),
-            Positioned.fill(
-              child: SafeArea(
-                child: VoxoraNavigation(currentIndex: _index, onSelected: _go),
-              ),
-            ),
+  Widget build(BuildContext context) => Scaffold(
+        body: switch (_index) {
+          0 => HomeScreen(onNavigate: _go),
+          1 => const StudioScreen(),
+          2 => const LearnScreen(),
+          _ => const PlayScreen(),
+        },
+        bottomNavigationBar: NavigationBar(
+          backgroundColor: Colors.white,
+          indicatorColor: lCard,
+          selectedIndex: _index,
+          onDestinationSelected: _go,
+          labelTextStyle: const WidgetStatePropertyAll(TextStyle(color: cHead, fontSize: 12)),
+          destinations: const [
+            NavigationDestination(icon: Icon(Icons.home, color: cSub), label: 'Home'),
+            NavigationDestination(icon: Icon(Icons.brush, color: cSub), label: 'Studio'),
+            NavigationDestination(icon: Icon(Icons.school, color: cSub), label: 'Learn'),
+            NavigationDestination(icon: Icon(Icons.air, color: cSub), label: 'Play'),
           ],
         ),
-      ),
-    );
-  }
+      );
 }
