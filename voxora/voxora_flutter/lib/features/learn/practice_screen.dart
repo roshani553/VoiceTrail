@@ -1,4 +1,4 @@
-import 'dart:math';
+﻿import 'dart:math';
 
 import 'package:flutter/material.dart';
 
@@ -55,6 +55,13 @@ class _PracticeScreenState extends State<PracticeScreen> {
           Text(lesson.help, textAlign: TextAlign.center, style: body()),
           LavCard(
             child: Column(children: [
+              if (done)
+                TweenAnimationBuilder<double>(
+                  tween: Tween(begin: 0, end: 1),
+                  duration: const Duration(seconds: 1),
+                  curve: Curves.elasticOut,
+                  builder: (_, v, __) => Transform.scale(scale: v, child: const Text('\u{1F389}\u{1F3C6}\u{1F389}', style: TextStyle(fontSize: 48))),
+                ),
               Text(done ? 'Exercise complete!' : _mic.message, textAlign: TextAlign.center, style: head(20)),
               const SizedBox(height: 12),
               LinearProgressIndicator(value: min(1.0, _progress / lesson.goal), minHeight: 14, color: lEdge, backgroundColor: Colors.white),

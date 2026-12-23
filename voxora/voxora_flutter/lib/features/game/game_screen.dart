@@ -1,4 +1,4 @@
-import 'dart:async';
+﻿import 'dart:async';
 import 'dart:math';
 import 'dart:typed_data';
 
@@ -12,14 +12,14 @@ const cBg = Color(0xFFFAF5F1), cCream = Color(0xFFF7E7D8), cPink = Color(0xFFF2A
 const cEdge = Color(0xFFE88FAF), cTape = Color(0xFFF5AFC7), cBorder = Color(0xFFEAD9E1);
 const cHead = Color(0xFF3F3744), cSub = Color(0xFF6D658A);
 
-TextStyle head(double s) => GoogleFonts.playfairDisplay(fontSize: s, fontWeight: FontWeight.w700, color: cHead);
-TextStyle body([double s = 15]) => GoogleFonts.inter(fontSize: s, color: cSub);
-TextStyle hand(double s) => GoogleFonts.caveat(fontSize: s, color: cEdge);
+TextStyle head(double s) => GoogleFonts.fredoka(fontSize: s, fontWeight: FontWeight.w600, color: cHead, height: 1.25);
+TextStyle body([double s = 16]) => GoogleFonts.nunito(fontSize: s, fontWeight: FontWeight.w600, color: cSub, height: 1.4);
+TextStyle hand(double s) => GoogleFonts.caveat(fontSize: s, fontWeight: FontWeight.w700, color: cEdge);
 
 enum GameMode {
-  paint('Voice Painting', Icons.brush, 'Louder voice, higher trail.', 'Make sound and vary your volume. Score = how much of 30 s you used your voice.'),
-  pitch('Pitch Training', Icons.school, 'Match the target note.', 'Hum the target note (any octave). Score = time on target in 30 s.'),
-  breath('Steady Breath', Icons.air, 'Hold one smooth sound.', 'Hold a steady "aaaa". Score = your longest hold in 30 s.');
+  paint('Voice Painting', Icons.palette_rounded, 'Louder voice, higher trail.', 'Make sound and vary your volume. Score = how much of 30 s you used your voice.'),
+  pitch('Pitch Training', Icons.music_note_rounded, 'Match the target note.', 'Hum the target note (any octave). Score = time on target in 30 s.'),
+  breath('Steady Breath', Icons.air_rounded, 'Hold one smooth sound.', 'Hold a steady "aaaa". Score = your longest hold in 30 s.');
 
   const GameMode(this.title, this.icon, this.short, this.help);
   final String title, short, help;

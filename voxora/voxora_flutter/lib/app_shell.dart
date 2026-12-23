@@ -33,10 +33,10 @@ class _AppShellState extends State<AppShell> {
           onDestinationSelected: _go,
           labelTextStyle: const WidgetStatePropertyAll(TextStyle(color: cHead, fontSize: 12)),
           destinations: const [
-            NavigationDestination(icon: Icon(Icons.home, color: cSub), label: 'Home'),
-            NavigationDestination(icon: Icon(Icons.brush, color: cSub), label: 'Studio'),
-            NavigationDestination(icon: Icon(Icons.school, color: cSub), label: 'Learn'),
-            NavigationDestination(icon: Icon(Icons.air, color: cSub), label: 'Play'),
+            NavigationDestination(icon: Icon(Icons.cottage_rounded, color: cSub), label: 'Home'),
+            NavigationDestination(icon: Icon(Icons.palette_rounded, color: cSub), label: 'Studio'),
+            NavigationDestination(icon: Icon(Icons.auto_stories_rounded, color: cSub), label: 'Learn'),
+            NavigationDestination(icon: Icon(Icons.sports_esports_rounded, color: cSub), label: 'Play'),
           ],
         ),
       );
