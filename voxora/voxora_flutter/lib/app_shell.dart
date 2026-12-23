@@ -2,6 +2,7 @@
 
 import 'core/widgets/gradient_background.dart';
 import 'core/widgets/navigation.dart';
+import 'features/game/game_screen.dart';
 import 'features/home/home_screen.dart';
 
 class AppShell extends StatefulWidget {
@@ -20,9 +21,11 @@ class _AppShellState extends State<AppShell> {
   Widget build(BuildContext context) {
     final page = _index == 0
         ? HomeScreen(onNavigate: _go)
-        : Center(
-            child: Text('${voxoraDestinations[_index].label} is coming soon'),
-          );
+        : _index == 3
+            ? const PlayScreen()
+            : Center(
+                child: Text('${voxoraDestinations[_index].label} is coming soon'),
+              );
 
     return Scaffold(
       body: GradientBackground(
