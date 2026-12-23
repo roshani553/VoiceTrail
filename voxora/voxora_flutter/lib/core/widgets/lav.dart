@@ -15,7 +15,9 @@ class LavPage extends StatelessWidget {
   final List<Widget> children;
 
   @override
-  Widget build(BuildContext context) => Material(
+  Widget build(BuildContext context) => Theme(
+        data: ThemeData(useMaterial3: true, colorScheme: ColorScheme.fromSeed(seedColor: lMain)),
+        child: Material(
         color: lBg,
         child: CustomPaint(
           painter: _Dots(),
@@ -36,6 +38,7 @@ class LavPage extends StatelessWidget {
               ),
             ),
           ),
+        ),
         ),
       );
 }
@@ -188,6 +191,8 @@ class Mic extends ChangeNotifier {
   Future<void> stop() async {
     on = live = false;
     message = 'Stopped';
+    volume = 0;
+    pitch = null;
     _samples.clear();
     _update();
     await _sub?.cancel();

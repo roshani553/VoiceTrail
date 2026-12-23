@@ -31,19 +31,20 @@ class PlayScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final wide = MediaQuery.sizeOf(context).width >= 900;
     return ScrapPage(
       child: ListView(
-        padding: EdgeInsets.fromLTRB(20, wide ? 100 : 24, 20, wide ? 32 : 120),
+        padding: const EdgeInsets.fromLTRB(20, 24, 20, 32),
         children: [
           Text('Choose how to play', textAlign: TextAlign.center, style: head(30)),
           Text('pick a little adventure', textAlign: TextAlign.center, style: hand(24)),
           for (final m in GameMode.values)
             PaperCard(
               child: Column(children: [
-                Icon(m.icon, size: 52, color: cEdge),
-                Text(m.title, style: head(22)),
-                Text(m.short, style: body()),
+                Icon(m.icon, size: 64, color: cEdge),
+                Text(m.title, textAlign: TextAlign.center, style: head(24)),
+                Text(m.short, textAlign: TextAlign.center, style: body(17)),
+                const SizedBox(height: 8),
+                Text(m.help, textAlign: TextAlign.center, style: body(14)),
                 const SizedBox(height: 14),
                 PinkButton('Play', () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => GamePlay(m)))),
               ]),

@@ -24,10 +24,12 @@ class _LearnScreenState extends State<LearnScreen> {
   Widget build(BuildContext context) => LavPage(children: [
         Text('Learn Mode', textAlign: TextAlign.center, style: head(30)),
         Text('${doneLessons.length} of ${lessons.length} done', textAlign: TextAlign.center, style: body()),
+        const SizedBox(height: 8),
+        LinearProgressIndicator(value: doneLessons.length / lessons.length, minHeight: 14, color: lEdge, backgroundColor: lCard),
         for (var i = 0; i < lessons.length; i++)
           LavCard(
             child: Column(children: [
-              Icon(doneLessons.contains(i) ? Icons.check_circle : Icons.school, size: 40, color: lEdge),
+              Icon(doneLessons.contains(i) ? Icons.check_circle : Icons.auto_stories_rounded, size: 56, color: lEdge),
               Text(lessons[i].title, style: head(22)),
               Text(lessons[i].help, textAlign: TextAlign.center, style: body()),
               const SizedBox(height: 12),

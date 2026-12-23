@@ -97,3 +97,9 @@ If Serverpod's embedded Postgres crashes (`initdb exit -1073741819` or a missing
 ## License
 
 TBD
+## Current frontend status
+
+- Home, Studio and Learn use a light lavender theme and Play uses a pink scrapbook theme. This replaces the dark design system described above.
+- Studio, Learn and Play use the live microphone with a basic on-device pitch estimate. ML and backend integration are pending.
+- Lesson progress is kept for the current session only. PNG export is not implemented.
+- Run: `cd voxora_flutter && flutter pub get && flutter run -d chrome`

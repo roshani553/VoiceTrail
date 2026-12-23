@@ -42,7 +42,7 @@ class _StudioScreenState extends State<StudioScreen> {
           LavCard(
             child: Column(children: [
               Text(_mic.message, textAlign: TextAlign.center, style: body()),
-              Container(height: 240, width: double.infinity, color: Colors.white, child: ClipRect(child: CustomPaint(painter: _Canvas(_dots)))),
+              Container(height: (MediaQuery.sizeOf(context).height * 0.42).clamp(260.0, 460.0), width: double.infinity, color: Colors.white, child: ClipRect(child: CustomPaint(painter: _Canvas(_dots)))),
               const SizedBox(height: 8),
               LinearProgressIndicator(value: _mic.live ? _mic.volume : 0, color: lEdge, backgroundColor: Colors.white),
               Text('Pitch ${_mic.pitch?.round() ?? '--'} Hz', style: body()),
@@ -54,6 +54,7 @@ class _StudioScreenState extends State<StudioScreen> {
             for (final c in colors)
               IconButton(icon: Icon(_color == c ? Icons.check_circle : Icons.circle, color: c), onPressed: () => setState(() => _color = c)),
           ]),
+          Text('Brush size ${_size.round()}', textAlign: TextAlign.center, style: body()),
           Slider(value: _size, min: 3, max: 16, activeColor: lEdge, onChanged: (v) => setState(() => _size = v)),
           Wrap(alignment: WrapAlignment.center, spacing: 10, runSpacing: 10, children: [
             if (!_mic.on) LavButton('Start', _mic.start),
