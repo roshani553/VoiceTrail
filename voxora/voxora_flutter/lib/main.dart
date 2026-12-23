@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
+import 'app_shell.dart';
 import 'client.dart';
 import 'core/theme/app_theme.dart';
 
@@ -18,24 +19,9 @@ class MyApp extends StatelessWidget {
       title: 'Voxora',
       theme: AppTheme.dark,
       debugShowCheckedModeBanner: false,
-      home: const _PlaceholderHome(),
+      home: const AppShell(),
     );
   }
 }
 
-/// Temporary screen. Will be replaced by the real AppShell in Step 2.
-class _PlaceholderHome extends StatelessWidget {
-  const _PlaceholderHome();
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(
-        child: Text(
-          'Voxora',
-          style: Theme.of(context).textTheme.displayMedium,
-        ),
-      ),
-    );
-  }
-}
