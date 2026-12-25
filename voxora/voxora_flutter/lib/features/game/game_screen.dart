@@ -5,6 +5,8 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:record/record.dart';
+import 'package:voxora_engine/pitch_tracker.dart' as engine;
+import 'package:voxora_engine/voxora_engine.dart' as engine;
 
 import 'game_result_screen.dart';
 
@@ -71,6 +73,7 @@ class _GamePlayState extends State<GamePlay> {
   final _mic = AudioRecorder();
   final _samples = <double>[];
   final _trail = <double>[];
+  final _smoother = engine.PitchSmoother();
   StreamSubscription<Uint8List>? _sub;
   Status _status = Status.idle;
   double _time = 0, _score = 0, _hold = 0, _volume = 0, _last = 0;
@@ -119,8 +122,9 @@ class _GamePlayState extends State<GamePlay> {
     _time += dt;
     _volume = min(1.0, sqrt(w.fold(0.0, (a, s) => a + s * s) / window) * 6);
     final voiced = _volume > 0.08;
-    _pitch = voiced ? estimatePitch(w, rate) : null;
-    _trail.add(_volume);
+    _pitch = _smoother.add(voiced ? estimatePitch(w, rate) : null);
+    final pitchNow = _pitch;
+    _trail.add(widget.mode == GameMode.pitch ? (pitchNow == null ? 0.0 : engine.normalizePitch(pitchNow)) : _volume);
     if (_trail.length > 120) _trail.removeAt(0);
     switch (widget.mode) {
       case GameMode.paint:
@@ -209,24 +213,10 @@ class _GamePlayState extends State<GamePlay> {
   }
 }
 
-/// Basic autocorrelation estimate. The ML teammate can replace this function.
+/// Pitch in Hz from the Voxora ML engine (autocorrelation, tested).
+/// Returns null when the sound is silent or unclear.
 double? estimatePitch(List<double> w, int rate) {
-  var best = 0.6;
-  int? bestLag;
-  for (var lag = rate ~/ 500; lag <= rate ~/ 80; lag++) {
-    var sum = 0.0, a = 0.0, b = 0.0;
-    for (var i = 0; i + lag < w.length; i++) {
-      sum += w[i] * w[i + lag];
-      a += w[i] * w[i];
-      b += w[i + lag] * w[i + lag];
-    }
-    final c = sum / (sqrt(a * b) + 1e-9);
-    if (c > best + 0.02) {
-      best = c;
-      bestLag = lag;
-    }
-  }
-  return bestLag == null ? null : rate / bestLag;
+  return engine.detectPitch(w, sampleRate: rate, minHz: 80, maxHz: 500).hz;
 }
 
 class ScrapPage extends StatelessWidget {
