@@ -2,38 +2,34 @@
 
 **See Your Voice. Shape Your Sound.**
 
-Voxora is a voice training and visualization app: paint with your voice, practise pitch and breath, and play voice-controlled games.
+Voxora is a voice training and visualization app: paint with your voice, practise with target trails, play a breath game and get speech tips.
 
 ## Features
 
 | Section | What it does |
 |---|---|
-| **Home** | Greeting, shortcuts, voice tips and lesson progress |
-| **Echo Studio** | Live voice painting with Dots, Ribbon and Sparkle brushes, colours and brush size |
-| **Learn Mode** | Match the Pitch, Steady Tone and Breath Control exercises |
-| **Play** | Voice Painting, Pitch Training and Steady Breath games with scores and replay |
+| Home | Shortcuts, voice stats, learning progress and recent sessions (sample data) |
+| Studio | Paint with your voice |
+| Learn | Match target trails |
+| Play | Breath Hold game |
+| Analyze | Speech scores and tips |
 
 ## Tech Stack
-
 - Flutter and Dart (frontend)
 - Serverpod (backend)
-- `record` for microphone input, `google_fonts` for typography
 
 ## Project Structure
-
 ```
 voxora/
 ├── voxora_server/     # Serverpod backend
 ├── voxora_client/     # Generated Serverpod client
 └── voxora_flutter/
     └── lib/
-        ├── core/      # Theme and shared widgets
-        └── features/  # home, studio, learn, game
+        └── voxora/    # Theme, app shell and screens
 ```
 
 ## Getting Started
-
-You need the Flutter SDK. `main.dart` initialises the Serverpod client at startup.
+You need the Flutter SDK.
 
 ```bash
 cd voxora/voxora_flutter
@@ -41,21 +37,15 @@ flutter pub get
 flutter run -d chrome
 ```
 
-Allow microphone access when asked.
-
 ## Design
-
-Light lavender theme for Home, Studio and Learn. Pink scrapbook theme for Play.
+Dark navy theme with blue-to-purple gradients and cyan accents.
 
 ## Integration Status
-
 - [x] Frontend screens and navigation
-- [x] Microphone input with a basic on-device pitch estimate
+- [ ] Real voice measurements on Home
 - [ ] ML audio analysis
-- [ ] Backend storage (progress, scores, artwork)
+- [ ] Frontend connected to backend
 - [ ] PNG export of artwork
-
-Lesson progress is kept for the current session only.
 
 ## Team
 
