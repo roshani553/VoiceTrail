@@ -15,9 +15,17 @@ import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
     as _iacs;
 import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
     as _iais;
+import 'package:voxora_server/src/generated/game/game_mode.dart' as _i6duc1ge;
+import 'package:voxora_server/src/generated/learn/lesson_key.dart' as _invr197h;
+import 'package:voxora_server/src/generated/studio/brush_type.dart'
+    as _ih9klu9j;
+import '../auth/anonymous_idp_endpoint.dart' as _in0zita6;
 import '../auth/email_idp_endpoint.dart' as _iuc1hd5t;
 import '../auth/jwt_refresh_endpoint.dart' as _inwq3ztq;
+import '../game/game_endpoint.dart' as _im5t12sm;
 import '../greetings/greeting_endpoint.dart' as _il624ik7;
+import '../learn/learn_endpoint.dart' as _ikhwiny0;
+import '../studio/studio_endpoint.dart' as _i442jbsr;
 
 class Endpoints extends _is.EndpointDispatch {
   @override
@@ -32,6 +40,12 @@ class Endpoints extends _is.EndpointDispatch {
   @override
   void initializeOwnEndpoints(_is.Server server) {
     var endpoints = <String, _is.Endpoint>{
+      'anonymousIdp': _in0zita6.AnonymousIdpEndpoint()
+        ..initialize(
+          server,
+          'anonymousIdp',
+          null,
+        ),
       'emailIdp': _iuc1hd5t.EmailIdpEndpoint()
         ..initialize(
           server,
@@ -44,13 +58,57 @@ class Endpoints extends _is.EndpointDispatch {
           'jwtRefresh',
           null,
         ),
+      'game': _im5t12sm.GameEndpoint()
+        ..initialize(
+          server,
+          'game',
+          null,
+        ),
       'greeting': _il624ik7.GreetingEndpoint()
         ..initialize(
           server,
           'greeting',
           null,
         ),
+      'learn': _ikhwiny0.LearnEndpoint()
+        ..initialize(
+          server,
+          'learn',
+          null,
+        ),
+      'studio': _i442jbsr.StudioEndpoint()
+        ..initialize(
+          server,
+          'studio',
+          null,
+        ),
     };
+    connectors['anonymousIdp'] = _is.EndpointConnector(
+      name: 'anonymousIdp',
+      endpoint: endpoints['anonymousIdp']!,
+      methodConnectors: {
+        'login': _is.MethodConnector(
+          name: 'login',
+          params: {
+            'token': _is.ParameterDescription(
+              name: 'token',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['anonymousIdp'] as _in0zita6.AnonymousIdpEndpoint)
+                      .login(
+                        session,
+                        token: params['token'],
+                      ),
+        ),
+      },
+    );
     connectors['emailIdp'] = _is.EndpointConnector(
       name: 'emailIdp',
       endpoint: endpoints['emailIdp']!,
@@ -345,6 +403,68 @@ class Endpoints extends _is.EndpointDispatch {
         ),
       },
     );
+    connectors['game'] = _is.EndpointConnector(
+      name: 'game',
+      endpoint: endpoints['game']!,
+      methodConnectors: {
+        'saveScore': _is.MethodConnector(
+          name: 'saveScore',
+          params: {
+            'mode': _is.ParameterDescription(
+              name: 'mode',
+              type: _is.getType<_i6duc1ge.GameMode>(),
+              nullable: false,
+            ),
+            'score': _is.ParameterDescription(
+              name: 'score',
+              type: _is.getType<double>(),
+              nullable: false,
+            ),
+            'playedSeconds': _is.ParameterDescription(
+              name: 'playedSeconds',
+              type: _is.getType<double>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['game'] as _im5t12sm.GameEndpoint).saveScore(
+                    session,
+                    params['mode'],
+                    params['score'],
+                    params['playedSeconds'],
+                  ),
+        ),
+        'getHistory': _is.MethodConnector(
+          name: 'getHistory',
+          params: {
+            'mode': _is.ParameterDescription(
+              name: 'mode',
+              type: _is.getType<_i6duc1ge.GameMode?>(),
+              nullable: true,
+            ),
+            'limit': _is.ParameterDescription(
+              name: 'limit',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['game'] as _im5t12sm.GameEndpoint).getHistory(
+                    session,
+                    mode: params['mode'],
+                    limit: params['limit'],
+                  ),
+        ),
+      },
+    );
     connectors['greeting'] = _is.EndpointConnector(
       name: 'greeting',
       endpoint: endpoints['greeting']!,
@@ -366,6 +486,94 @@ class Endpoints extends _is.EndpointDispatch {
                   (endpoints['greeting'] as _il624ik7.GreetingEndpoint).hello(
                     session,
                     params['name'],
+                  ),
+        ),
+      },
+    );
+    connectors['learn'] = _is.EndpointConnector(
+      name: 'learn',
+      endpoint: endpoints['learn']!,
+      methodConnectors: {
+        'saveAttempt': _is.MethodConnector(
+          name: 'saveAttempt',
+          params: {
+            'lessonKey': _is.ParameterDescription(
+              name: 'lessonKey',
+              type: _is.getType<_invr197h.LessonKey>(),
+              nullable: false,
+            ),
+            'durationSeconds': _is.ParameterDescription(
+              name: 'durationSeconds',
+              type: _is.getType<double>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['learn'] as _ikhwiny0.LearnEndpoint).saveAttempt(
+                    session,
+                    params['lessonKey'],
+                    params['durationSeconds'],
+                  ),
+        ),
+        'getProgress': _is.MethodConnector(
+          name: 'getProgress',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['learn'] as _ikhwiny0.LearnEndpoint)
+                  .getProgress(session),
+        ),
+      },
+    );
+    connectors['studio'] = _is.EndpointConnector(
+      name: 'studio',
+      endpoint: endpoints['studio']!,
+      methodConnectors: {
+        'getPreference': _is.MethodConnector(
+          name: 'getPreference',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['studio'] as _i442jbsr.StudioEndpoint)
+                  .getPreference(session),
+        ),
+        'savePreference': _is.MethodConnector(
+          name: 'savePreference',
+          params: {
+            'brush': _is.ParameterDescription(
+              name: 'brush',
+              type: _is.getType<_ih9klu9j.BrushType>(),
+              nullable: false,
+            ),
+            'colorValue': _is.ParameterDescription(
+              name: 'colorValue',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'brushSize': _is.ParameterDescription(
+              name: 'brushSize',
+              type: _is.getType<double>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['studio'] as _i442jbsr.StudioEndpoint)
+                  .savePreference(
+                    session,
+                    params['brush'],
+                    params['colorValue'],
+                    params['brushSize'],
                   ),
         ),
       },

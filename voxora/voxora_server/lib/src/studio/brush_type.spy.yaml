@@ -1,0 +1,6 @@
+enum: BrushType
+serialized: byName
+values:
+  - dots
+  - ribbon
+  - sparkle

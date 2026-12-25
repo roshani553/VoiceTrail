@@ -1,0 +1,51 @@
+name: Backend test
+
+on:
+  push:
+    branches: [backend]
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.44.4'
+
+      - name: Temporary test password
+        run: echo "SERVERPOD_PASSWORD_database=$(openssl rand -hex 16)" >> "$GITHUB_ENV"
+
+      - name: Install packages
+        working-directory: voxora
+        run: flutter pub get
+
+      - name: Install Serverpod
+        run: |
+          dart install serverpod_cli@4.2.0
+          echo "${XDG_STATE_HOME:-$HOME/.local/state}/Dart/install/bin" >> "$GITHUB_PATH"
+
+      - name: Generate code
+        working-directory: voxora/voxora_server
+        run: serverpod generate
+
+      - name: Create migration
+        working-directory: voxora/voxora_server
+        run: serverpod create-migration
+
+      - name: Run tests
+        working-directory: voxora/voxora_server
+        run: dart test
+
+      - name: Save generated files
+        working-directory: voxora
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add voxora_server/lib voxora_server/migrations voxora_server/test voxora_client/lib
+          git diff --cached --quiet || git commit -m "Add generated code and migration"
+          git push

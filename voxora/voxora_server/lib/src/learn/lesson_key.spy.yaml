@@ -1,0 +1,6 @@
+enum: LessonKey
+serialized: byName
+values:
+  - matchPitch
+  - steadyTone
+  - breathControl

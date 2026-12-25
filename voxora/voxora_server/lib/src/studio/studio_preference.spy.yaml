@@ -1,0 +1,12 @@
+class: StudioPreference
+table: studio_preference
+fields:
+  ### Owner of this row.
+  authUser: module:serverpod_auth_core:AuthUser?, relation(onDelete=Cascade)
+  brush: BrushType
+  colorValue: int
+  brushSize: double
+indexes:
+  studio_preference_user_idx:
+    fields: authUserId
+    unique: true

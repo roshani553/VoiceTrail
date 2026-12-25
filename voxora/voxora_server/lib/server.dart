@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:serverpod_auth_idp_server/core.dart';
+import 'package:serverpod_auth_idp_server/providers/anonymous.dart';
 import 'package:serverpod_auth_idp_server/providers/email.dart';
 import 'package:serverpod_cloud_storage/serverpod_cloud_storage.dart';
 
@@ -23,15 +24,15 @@ void run(List<String> args) async {
       JwtConfigFromPasswords(),
     ],
     identityProviderBuilders: [
+      // Guest accounts, no login screen needed.
+      const AnonymousIdpConfig(),
       // Configure the email identity provider for email/password authentication.
       // The default setup works with Serverpod Cloud without configuration. In
       // development the verification codes are logged to the console, and in
       // staging and production they are sent through the Serverpod Cloud email
       // service. If you want to use a custom provider for sending emails, use
       // `EmailIdpConfigFromPasswords`.
-      ServerpodCloudEmailIdpConfig(
-        appDisplayName: 'voxora',
-      ),
+      ServerpodCloudEmailIdpConfig(appDisplayName: 'voxora'),
     ],
   );
 
@@ -66,9 +67,7 @@ void run(List<String> args) async {
   } else {
     // If the flutter web app has not been built, serve the build app page.
     final defaultRoute = StaticRoute.file(
-      File(
-        Uri(path: 'web/pages/build_flutter_app.html').toFilePath(),
-      ),
+      File(Uri(path: 'web/pages/build_flutter_app.html').toFilePath()),
     );
 
     pod.webServer.addMiddleware(
@@ -79,10 +78,7 @@ void run(List<String> args) async {
       '/',
     );
 
-    pod.webServer.addRoute(
-      defaultRoute,
-      '/**',
-    );
+    pod.webServer.addRoute(defaultRoute, '/**');
   }
 
   // Configure cloud storage.

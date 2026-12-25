@@ -1,3 +1,5 @@
+anonymousIdp:
+  - login:
 emailIdp:
   - startOtpLogin:
   - verifyOtpLoginCode:
@@ -13,5 +15,14 @@ emailIdp:
   - hasAccount:
 jwtRefresh:
   - refreshAccessToken:
+game:
+  - saveScore:
+  - getHistory:
 greeting:
   - hello:
+learn:
+  - saveAttempt:
+  - getProgress:
+studio:
+  - getPreference:
+  - savePreference:
