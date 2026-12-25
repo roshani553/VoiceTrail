@@ -1,0 +1,12 @@
+class: PracticeAttempt
+table: practice_attempt
+fields:
+  ### Owner of this row.
+  authUser: module:serverpod_auth_core:AuthUser?, relation(onDelete=Cascade)
+  lessonKey: LessonKey
+  durationSeconds: double
+  completed: bool
+  createdAt: DateTime, default=now
+indexes:
+  practice_attempt_user_idx:
+    fields: authUserId, createdAt

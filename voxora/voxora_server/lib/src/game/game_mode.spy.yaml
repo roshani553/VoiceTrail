@@ -1,0 +1,6 @@
+enum: GameMode
+serialized: byName
+values:
+  - paint
+  - pitch
+  - breath

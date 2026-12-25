@@ -1,0 +1,4 @@
+class: LearnProgress
+fields:
+  completedLessons: List<LessonKey>
+  totalLessons: int

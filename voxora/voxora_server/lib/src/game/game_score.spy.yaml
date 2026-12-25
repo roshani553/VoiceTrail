@@ -1,0 +1,12 @@
+class: GameScore
+table: game_score
+fields:
+  ### Owner of this row.
+  authUser: module:serverpod_auth_core:AuthUser?, relation(onDelete=Cascade)
+  mode: GameMode
+  score: double
+  playedSeconds: double
+  createdAt: DateTime, default=now
+indexes:
+  game_score_user_idx:
+    fields: authUserId, createdAt
