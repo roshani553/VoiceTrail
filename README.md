@@ -2,33 +2,48 @@
 
 **See Your Voice. Shape Your Sound.**
 
-Voxora is a voice training and visualization app: paint with your voice, practise with target trails, play a breath game and get speech tips.
+Voxora is a voice training and visualization app built with Flutter and Serverpod.
+
+> **Current status:** this is a frontend prototype. Voice input is simulated and progress figures are sample data.
 
 ## Features
 
 | Section | What it does |
 |---|---|
-| Home | Shortcuts, voice stats, learning progress and recent sessions (sample data) |
-| Studio | Paint with your voice |
-| Learn | Match target trails |
-| Play | Breath Hold game |
-| Analyze | Speech scores and tips |
+| **Home** | Pitch, volume, stability, sessions, minutes, streak, learning progress and recent sessions (all sample data) |
+| **Studio** | Voice painting with Wave, Glow and Pulse brushes, four colours and live meters (demo audio) |
+| **Learn** | Steady Note, Pitch Glide and Wave Pattern practice (demo voice) |
+| **Play** | Breath Hold game with timer and score (demo timer) |
+| **Analyze** | Free Talk, Presentation and Interview modes with a recording screen (microphone not connected yet) |
 
 ## Tech Stack
-- Flutter and Dart (frontend)
-- Serverpod (backend)
+- **Frontend:** Flutter and Dart
+- **Backend:** Serverpod
 
 ## Project Structure
+
 ```
 voxora/
-├── voxora_server/     # Serverpod backend
-├── voxora_client/     # Generated Serverpod client
-└── voxora_flutter/
-    └── lib/
-        └── voxora/    # Theme, app shell and screens
+├── .github/workflows/   # Analyze, format, test and deploy workflows
+├── voxora_client/       # Generated Serverpod client
+├── voxora_flutter/      # Flutter app
+│   ├── assets/
+│   ├── lib/
+│   │   └── voxora/      # Theme, app shell and screens
+│   ├── test/
+│   └── android/ ios/ web/ windows/ macos/ linux/
+├── voxora_server/       # Serverpod backend
+│   ├── bin/
+│   ├── config/
+│   ├── lib/
+│   ├── migrations/
+│   ├── test/
+│   └── docker-compose.yaml
+└── pubspec.yaml
 ```
 
 ## Getting Started
+
 You need the Flutter SDK.
 
 ```bash
@@ -38,14 +53,14 @@ flutter run -d chrome
 ```
 
 ## Design
-Dark navy theme with blue-to-purple gradients and cyan accents.
+Dark navy theme with blue-to-purple gradients and cyan accents. The Play screen uses a cream and pink card.
 
-## Integration Status
+## Roadmap
 - [x] Frontend screens and navigation
-- [ ] Real voice measurements on Home
-- [ ] ML audio analysis
-- [ ] Frontend connected to backend
-- [ ] PNG export of artwork
+- [ ] Microphone input
+- [ ] ML audio analysis and speech scores
+- [ ] Connect frontend to backend
+- [ ] Save progress and artwork
 
 ## Team
 
