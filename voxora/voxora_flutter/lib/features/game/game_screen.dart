@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:record/record.dart';
 import 'package:voxora_engine/pitch_tracker.dart' as engine;
+import 'package:voxora_engine/voxora_engine.dart' as engine;
 
 import 'game_result_screen.dart';
 
@@ -72,6 +73,7 @@ class _GamePlayState extends State<GamePlay> {
   final _mic = AudioRecorder();
   final _samples = <double>[];
   final _trail = <double>[];
+  final _smoother = engine.PitchSmoother();
   StreamSubscription<Uint8List>? _sub;
   Status _status = Status.idle;
   double _time = 0, _score = 0, _hold = 0, _volume = 0, _last = 0;
@@ -120,8 +122,9 @@ class _GamePlayState extends State<GamePlay> {
     _time += dt;
     _volume = min(1.0, sqrt(w.fold(0.0, (a, s) => a + s * s) / window) * 6);
     final voiced = _volume > 0.08;
-    _pitch = voiced ? estimatePitch(w, rate) : null;
-    _trail.add(_volume);
+    _pitch = _smoother.add(voiced ? estimatePitch(w, rate) : null);
+    final pitchNow = _pitch;
+    _trail.add(widget.mode == GameMode.pitch ? (pitchNow == null ? 0.0 : engine.normalizePitch(pitchNow)) : _volume);
     if (_trail.length > 120) _trail.removeAt(0);
     switch (widget.mode) {
       case GameMode.paint:

@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:record/record.dart';
+import 'package:voxora_engine/voxora_engine.dart' as engine;
 
 import '../../features/game/game_screen.dart';
 
@@ -136,6 +137,7 @@ class Mic extends ChangeNotifier {
   final void Function(double volume, double? pitch, double dt) onFrame;
   final _rec = AudioRecorder();
   final _samples = <double>[];
+  final _smoother = engine.PitchSmoother();
   StreamSubscription<Uint8List>? _sub;
   bool live = false, on = false, _busy = false, _gone = false;
   String message = 'Mic off';
@@ -175,7 +177,7 @@ class Mic extends ChangeNotifier {
       final w = _samples.sublist(0, 1024);
       _samples.removeRange(0, 1024);
       volume = min(1.0, sqrt(w.fold(0.0, (a, s) => a + s * s) / 1024) * 6);
-      pitch = volume > 0.08 ? estimatePitch(w, 16000) : null;
+      pitch = _smoother.add(volume > 0.08 ? estimatePitch(w, 16000) : null);
       onFrame(volume, pitch, 1024 / 16000);
     }
     _update();
