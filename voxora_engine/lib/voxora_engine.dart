@@ -1,6 +1,7 @@
 /// Voxora voice engine: smoothing, steadiness and pitch normalizing.
 /// Pitch values are in Hz. null means silence.
 library;
+export 'dtw.dart';
 
 /// Smooths pitch readings using the median of the last few values,
 /// so one sudden spike does not move the trail.
