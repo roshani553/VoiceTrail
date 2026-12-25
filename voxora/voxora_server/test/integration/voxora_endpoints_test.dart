@@ -37,8 +37,8 @@ void main() {
 
       test('when a score is saved then history returns it', () async {
         await endpoints.game.saveScore(user, GameMode.pitch, 12, 30);
-
-        final history = await endpoints.game.getHistory(user);
+  
+        final history = await endpoints.game.getHistory(user, limit: 20);
 
         expect(history.single.score, 12);
       });
