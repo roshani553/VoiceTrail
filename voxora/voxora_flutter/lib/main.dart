@@ -1,27 +1,9 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
+import 'voxora/voxora_shell.dart';
 
-import 'app_shell.dart';
-import 'client.dart';
-import 'core/theme/app_theme.dart';
-
-void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  await initializeClient();
-  runApp(const MyApp());
+void main() {
+  runApp(const MaterialApp(
+    debugShowCheckedModeBanner: false,
+    home: VoxoraShell(),
+  ));
 }
-
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Voxora',
-      theme: AppTheme.dark,
-      debugShowCheckedModeBanner: false,
-      home: const AppShell(),
-    );
-  }
-}
-
-
