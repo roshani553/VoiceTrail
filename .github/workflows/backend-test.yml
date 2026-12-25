@@ -4,6 +4,9 @@ on:
   push:
     branches: [backend]
 
+permissions:
+  contents: write
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -37,3 +40,12 @@ jobs:
       - name: Run tests
         working-directory: voxora/voxora_server
         run: dart test
+
+      - name: Save generated files
+        working-directory: voxora
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add voxora_server/lib voxora_server/migrations voxora_server/test voxora_client/lib
+          git diff --cached --quiet || git commit -m "Add generated code and migration"
+          git push
