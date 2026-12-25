@@ -5,6 +5,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:record/record.dart';
+import 'package:voxora_engine/pitch_tracker.dart' as engine;
 
 import 'game_result_screen.dart';
 
@@ -209,24 +210,10 @@ class _GamePlayState extends State<GamePlay> {
   }
 }
 
-/// Basic autocorrelation estimate. The ML teammate can replace this function.
+/// Pitch in Hz from the Voxora ML engine (autocorrelation, tested).
+/// Returns null when the sound is silent or unclear.
 double? estimatePitch(List<double> w, int rate) {
-  var best = 0.6;
-  int? bestLag;
-  for (var lag = rate ~/ 500; lag <= rate ~/ 80; lag++) {
-    var sum = 0.0, a = 0.0, b = 0.0;
-    for (var i = 0; i + lag < w.length; i++) {
-      sum += w[i] * w[i + lag];
-      a += w[i] * w[i];
-      b += w[i + lag] * w[i + lag];
-    }
-    final c = sum / (sqrt(a * b) + 1e-9);
-    if (c > best + 0.02) {
-      best = c;
-      bestLag = lag;
-    }
-  }
-  return bestLag == null ? null : rate / bestLag;
+  return engine.detectPitch(w, sampleRate: rate, minHz: 80, maxHz: 500).hz;
 }
 
 class ScrapPage extends StatelessWidget {
