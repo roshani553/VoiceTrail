@@ -6,11 +6,35 @@ My backend is located at:
 
 My existing README currently contains placeholder sections such as TODO, Features, Getting Started, Usage and Additional Information. Replace these placeholders with complete backend documentation.
 
-## 1. Project Overview
-Explain the Voxora backend and its purpose based on the actual implementation.
+## Project Overview
 
-## 2. Tech Stack
-Mention the actual technologies and versions used.
+**Voxora** is the backend service for the VoiceTrail application, built using Dart and Serverpod.
+
+It provides the server-side foundation for the application, including authentication, API endpoints, data management and backend services required by the client application.
+
+The backend is organized to support communication between the application and server, manage user authentication, and handle application data through Serverpod.
+
+The project includes authentication endpoints, generated API protocols, database migration files and integration tests.
+
+## Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Dart | Backend programming language |
+| Serverpod 4.2.0 | Backend framework and API infrastructure |
+| PostgreSQL | Database, subject to project configuration |
+| Serverpod Auth IDP | Identity and authentication services |
+| Serverpod Cloud Storage | Cloud storage integration |
+| Docker | Local development services |
+| YAML | Server and database configuration |
+| Git & GitHub | Version control and collaboration |
+
+### Development Environment
+
+- Dart SDK: `^3.12.2`
+- Serverpod: `4.2.0`
+- Serverpod Auth IDP Server: `4.2.0`
+- Serverpod Cloud Storage: `4.2.0`
 
 ## 3. Folder Structure
 
