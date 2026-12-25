@@ -17,9 +17,40 @@ import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
 import 'package:serverpod_auth_idp_client/serverpod_auth_idp_client.dart'
     as _iaic;
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
+import 'package:voxora_client/src/protocol/game/game_mode.dart' as _illr0yh1;
+import 'package:voxora_client/src/protocol/game/game_score.dart' as _imlwps56;
 import 'package:voxora_client/src/protocol/greetings/greeting.dart'
     as _ij8itdim;
+import 'package:voxora_client/src/protocol/learn/learn_progress.dart'
+    as _i47zuuha;
+import 'package:voxora_client/src/protocol/learn/lesson_key.dart' as _ip11woep;
+import 'package:voxora_client/src/protocol/learn/practice_attempt.dart'
+    as _i82nvyyw;
+import 'package:voxora_client/src/protocol/studio/brush_type.dart' as _idj0gz4n;
+import 'package:voxora_client/src/protocol/studio/studio_preference.dart'
+    as _i5upxoc1;
 import 'protocol.dart' as _il2as5qe;
+
+/// Guest sign-in, so the app can save data without a login screen.
+/// {@category Endpoint}
+class EndpointAnonymousIdp extends _iaic.EndpointAnonymousIdpBase {
+  EndpointAnonymousIdp(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'anonymousIdp';
+
+  /// Creates a new anonymous account and returns its session.
+  ///
+  /// Invokes the [AnonymousIdp.beforeAnonymousAccount] callback if configured,
+  /// which may prevent account creation if the endpoint is protected.
+  @override
+  _ida.Future<_iacc.AuthSuccess> login({String? token}) =>
+      caller.callServerEndpoint<_iacc.AuthSuccess>(
+        'anonymousIdp',
+        'login',
+        {'token': token},
+      );
+}
 
 /// By extending [EmailOtpIdpBaseEndpoint], the email identity provider
 /// endpoints, including the passwordless sign-in with one-time passwords, are
@@ -352,6 +383,41 @@ class EndpointJwtRefresh extends _iacc.EndpointRefreshJwtTokens {
       );
 }
 
+/// {@category Endpoint}
+class EndpointGame extends _isc.EndpointRef {
+  EndpointGame(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'game';
+
+  _ida.Future<_imlwps56.GameScore> saveScore(
+    _illr0yh1.GameMode mode,
+    double score,
+    double playedSeconds,
+  ) => caller.callServerEndpoint<_imlwps56.GameScore>(
+    'game',
+    'saveScore',
+    {
+      'mode': mode,
+      'score': score,
+      'playedSeconds': playedSeconds,
+    },
+  );
+
+  /// Newest first.
+  _ida.Future<List<_imlwps56.GameScore>> getHistory({
+    _illr0yh1.GameMode? mode,
+    required int limit,
+  }) => caller.callServerEndpoint<List<_imlwps56.GameScore>>(
+    'game',
+    'getHistory',
+    {
+      'mode': mode,
+      'limit': limit,
+    },
+  );
+}
+
 /// This is an example endpoint that returns a greeting message through
 /// its [hello] method.
 /// {@category Endpoint}
@@ -368,6 +434,64 @@ class EndpointGreeting extends _isc.EndpointRef {
         'hello',
         {'name': name},
       );
+}
+
+/// {@category Endpoint}
+class EndpointLearn extends _isc.EndpointRef {
+  EndpointLearn(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'learn';
+
+  _ida.Future<_i82nvyyw.PracticeAttempt> saveAttempt(
+    _ip11woep.LessonKey lessonKey,
+    double durationSeconds,
+  ) => caller.callServerEndpoint<_i82nvyyw.PracticeAttempt>(
+    'learn',
+    'saveAttempt',
+    {
+      'lessonKey': lessonKey,
+      'durationSeconds': durationSeconds,
+    },
+  );
+
+  _ida.Future<_i47zuuha.LearnProgress> getProgress() =>
+      caller.callServerEndpoint<_i47zuuha.LearnProgress>(
+        'learn',
+        'getProgress',
+        {},
+      );
+}
+
+/// {@category Endpoint}
+class EndpointStudio extends _isc.EndpointRef {
+  EndpointStudio(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'studio';
+
+  /// Null until the user has saved a preference.
+  _ida.Future<_i5upxoc1.StudioPreference?> getPreference() =>
+      caller.callServerEndpoint<_i5upxoc1.StudioPreference?>(
+        'studio',
+        'getPreference',
+        {},
+      );
+
+  /// [colorValue] is a 32-bit ARGB colour, as in Flutter's Color.
+  _ida.Future<_i5upxoc1.StudioPreference> savePreference(
+    _idj0gz4n.BrushType brush,
+    int colorValue,
+    double brushSize,
+  ) => caller.callServerEndpoint<_i5upxoc1.StudioPreference>(
+    'studio',
+    'savePreference',
+    {
+      'brush': brush,
+      'colorValue': colorValue,
+      'brushSize': brushSize,
+    },
+  );
 }
 
 class Modules {
@@ -408,19 +532,31 @@ class Client extends _isc.ServerpodClientShared {
          httpClientOverride: httpClientOverride,
        );
 
+  late final EndpointAnonymousIdp anonymousIdp = EndpointAnonymousIdp(this);
+
   late final EndpointEmailIdp emailIdp = EndpointEmailIdp(this);
 
   late final EndpointJwtRefresh jwtRefresh = EndpointJwtRefresh(this);
 
+  late final EndpointGame game = EndpointGame(this);
+
   late final EndpointGreeting greeting = EndpointGreeting(this);
+
+  late final EndpointLearn learn = EndpointLearn(this);
+
+  late final EndpointStudio studio = EndpointStudio(this);
 
   late final Modules modules = Modules(this);
 
   @override
   Map<String, _isc.EndpointRef> get endpointRefLookup => {
+    'anonymousIdp': anonymousIdp,
     'emailIdp': emailIdp,
     'jwtRefresh': jwtRefresh,
+    'game': game,
     'greeting': greeting,
+    'learn': learn,
+    'studio': studio,
   };
 
   @override

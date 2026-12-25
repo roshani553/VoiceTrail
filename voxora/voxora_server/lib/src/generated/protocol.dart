@@ -17,8 +17,25 @@ import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
     as _iacs;
 import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
     as _iais;
+import 'package:voxora_server/src/generated/game/game_score.dart' as _ixnq1vqq;
+import 'common/voxora_exception.dart' as _ie0mydae;
+import 'game/game_mode.dart' as _iq93n39m;
+import 'game/game_score.dart' as _irdrhpvw;
 import 'greetings/greeting.dart' as _izw8z7ou;
+import 'learn/learn_progress.dart' as _i7nhryvy;
+import 'learn/lesson_key.dart' as _i6c4ixgd;
+import 'learn/practice_attempt.dart' as _isriccps;
+import 'studio/brush_type.dart' as _isac0jmk;
+import 'studio/studio_preference.dart' as _is1pfa97;
+export 'common/voxora_exception.dart';
+export 'game/game_mode.dart';
+export 'game/game_score.dart';
 export 'greetings/greeting.dart';
+export 'learn/learn_progress.dart';
+export 'learn/lesson_key.dart';
+export 'learn/practice_attempt.dart';
+export 'studio/brush_type.dart';
+export 'studio/studio_preference.dart';
 
 class Protocol extends _is.DatabaseSerializationManager
     implements _is.DatabaseProtocolDeserializationProvider {
@@ -33,15 +50,43 @@ class Protocol extends _is.DatabaseSerializationManager
       _is.ProtocolDeserialization.cached(
         this,
         types: const [
+          _is.getType<_ie0mydae.VoxoraException>,
+          _is.getType<_iq93n39m.GameMode>,
+          _is.getType<_irdrhpvw.GameScore>,
           _is.getType<_izw8z7ou.Greeting>,
+          _is.getType<_i7nhryvy.LearnProgress>,
+          _is.getType<_i6c4ixgd.LessonKey>,
+          _is.getType<_isriccps.PracticeAttempt>,
+          _is.getType<_isac0jmk.BrushType>,
+          _is.getType<_is1pfa97.StudioPreference>,
+          _is.getType<_ie0mydae.VoxoraException?>,
+          _is.getType<_iq93n39m.GameMode?>,
+          _is.getType<_irdrhpvw.GameScore?>,
           _is.getType<_izw8z7ou.Greeting?>,
+          _is.getType<_i7nhryvy.LearnProgress?>,
+          _is.getType<_i6c4ixgd.LessonKey?>,
+          _is.getType<_isriccps.PracticeAttempt?>,
+          _is.getType<_isac0jmk.BrushType?>,
+          _is.getType<_is1pfa97.StudioPreference?>,
+          _is.getType<List<_i6c4ixgd.LessonKey>>,
+          _is.getType<List<_ixnq1vqq.GameScore>>,
         ],
         modules: const [
           _iais.Protocol.new,
           _iacs.Protocol.new,
           _isp.Protocol.new,
         ],
-        classNames: const ['Greeting'],
+        classNames: const [
+          'VoxoraException',
+          'GameMode',
+          'GameScore',
+          'Greeting',
+          'LearnProgress',
+          'LessonKey',
+          'PracticeAttempt',
+          'BrushType',
+          'StudioPreference',
+        ],
       );
 
   static List<_isp.TableDefinition> get targetTableDefinitions => [
@@ -51,7 +96,231 @@ class Protocol extends _is.DatabaseSerializationManager
     ..._isp.Protocol.targetTableDefinitions,
   ];
 
-  static List<_isp.TableDefinition> get _ownTableDefinitions => [];
+  static List<_isp.TableDefinition> get _ownTableDefinitions => [
+    _isp.TableDefinition(
+      name: 'game_score',
+      dartName: 'GameScore',
+      schema: 'public',
+      module: 'voxora',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'serial',
+        ),
+        _isp.ColumnDefinition(
+          name: 'authUserId',
+          columnType: _isp.ColumnType.uuid,
+          isNullable: false,
+          dartType: 'UuidValue',
+        ),
+        _isp.ColumnDefinition(
+          name: 'mode',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'protocol:GameMode',
+        ),
+        _isp.ColumnDefinition(
+          name: 'score',
+          columnType: _isp.ColumnType.doublePrecision,
+          isNullable: false,
+          dartType: 'double',
+        ),
+        _isp.ColumnDefinition(
+          name: 'playedSeconds',
+          columnType: _isp.ColumnType.doublePrecision,
+          isNullable: false,
+          dartType: 'double',
+        ),
+        _isp.ColumnDefinition(
+          name: 'createdAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+          columnDefault: 'now',
+        ),
+      ],
+      foreignKeys: [
+        _isp.ForeignKeyDefinition(
+          constraintName: 'game_score_fk_0',
+          columns: ['authUserId'],
+          referenceTable: 'serverpod_auth_core_user',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.cascade,
+          matchType: null,
+        ),
+      ],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'game_score_user_idx',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'authUserId',
+            ),
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'createdAt',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _isp.TableDefinition(
+      name: 'practice_attempt',
+      dartName: 'PracticeAttempt',
+      schema: 'public',
+      module: 'voxora',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'serial',
+        ),
+        _isp.ColumnDefinition(
+          name: 'authUserId',
+          columnType: _isp.ColumnType.uuid,
+          isNullable: false,
+          dartType: 'UuidValue',
+        ),
+        _isp.ColumnDefinition(
+          name: 'lessonKey',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'protocol:LessonKey',
+        ),
+        _isp.ColumnDefinition(
+          name: 'durationSeconds',
+          columnType: _isp.ColumnType.doublePrecision,
+          isNullable: false,
+          dartType: 'double',
+        ),
+        _isp.ColumnDefinition(
+          name: 'completed',
+          columnType: _isp.ColumnType.boolean,
+          isNullable: false,
+          dartType: 'bool',
+        ),
+        _isp.ColumnDefinition(
+          name: 'createdAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+          columnDefault: 'now',
+        ),
+      ],
+      foreignKeys: [
+        _isp.ForeignKeyDefinition(
+          constraintName: 'practice_attempt_fk_0',
+          columns: ['authUserId'],
+          referenceTable: 'serverpod_auth_core_user',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.cascade,
+          matchType: null,
+        ),
+      ],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'practice_attempt_user_idx',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'authUserId',
+            ),
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'createdAt',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _isp.TableDefinition(
+      name: 'studio_preference',
+      dartName: 'StudioPreference',
+      schema: 'public',
+      module: 'voxora',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'serial',
+        ),
+        _isp.ColumnDefinition(
+          name: 'authUserId',
+          columnType: _isp.ColumnType.uuid,
+          isNullable: false,
+          dartType: 'UuidValue',
+        ),
+        _isp.ColumnDefinition(
+          name: 'brush',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'protocol:BrushType',
+        ),
+        _isp.ColumnDefinition(
+          name: 'colorValue',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'brushSize',
+          columnType: _isp.ColumnType.doublePrecision,
+          isNullable: false,
+          dartType: 'double',
+        ),
+      ],
+      foreignKeys: [
+        _isp.ForeignKeyDefinition(
+          constraintName: 'studio_preference_fk_0',
+          columns: ['authUserId'],
+          referenceTable: 'serverpod_auth_core_user',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.cascade,
+          matchType: null,
+        ),
+      ],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'studio_preference_user_idx',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'authUserId',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+  ];
 
   static String? getClassNameFromObjectJson(dynamic data) =>
       _is.ProtocolDeserialization.readClassName(data);
@@ -77,11 +346,75 @@ class Protocol extends _is.DatabaseSerializationManager
       }
     }
 
+    if (t == _ie0mydae.VoxoraException) {
+      return _ie0mydae.VoxoraException.fromJson(data) as T;
+    }
+    if (t == _iq93n39m.GameMode) {
+      return _iq93n39m.GameMode.fromJson(data) as T;
+    }
+    if (t == _irdrhpvw.GameScore) {
+      return _irdrhpvw.GameScore.fromJson(data) as T;
+    }
     if (t == _izw8z7ou.Greeting) {
       return _izw8z7ou.Greeting.fromJson(data) as T;
     }
+    if (t == _i7nhryvy.LearnProgress) {
+      return _i7nhryvy.LearnProgress.fromJson(data) as T;
+    }
+    if (t == _i6c4ixgd.LessonKey) {
+      return _i6c4ixgd.LessonKey.fromJson(data) as T;
+    }
+    if (t == _isriccps.PracticeAttempt) {
+      return _isriccps.PracticeAttempt.fromJson(data) as T;
+    }
+    if (t == _isac0jmk.BrushType) {
+      return _isac0jmk.BrushType.fromJson(data) as T;
+    }
+    if (t == _is1pfa97.StudioPreference) {
+      return _is1pfa97.StudioPreference.fromJson(data) as T;
+    }
+    if (t == _is.getType<_ie0mydae.VoxoraException?>()) {
+      return (data != null ? _ie0mydae.VoxoraException.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_iq93n39m.GameMode?>()) {
+      return (data != null ? _iq93n39m.GameMode.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_irdrhpvw.GameScore?>()) {
+      return (data != null ? _irdrhpvw.GameScore.fromJson(data) : null) as T;
+    }
     if (t == _is.getType<_izw8z7ou.Greeting?>()) {
       return (data != null ? _izw8z7ou.Greeting.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_i7nhryvy.LearnProgress?>()) {
+      return (data != null ? _i7nhryvy.LearnProgress.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_i6c4ixgd.LessonKey?>()) {
+      return (data != null ? _i6c4ixgd.LessonKey.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_isriccps.PracticeAttempt?>()) {
+      return (data != null ? _isriccps.PracticeAttempt.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_isac0jmk.BrushType?>()) {
+      return (data != null ? _isac0jmk.BrushType.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_is1pfa97.StudioPreference?>()) {
+      return (data != null ? _is1pfa97.StudioPreference.fromJson(data) : null)
+          as T;
+    }
+    if (t == List<_i6c4ixgd.LessonKey>) {
+      return (data as List)
+              .map((e) => deserialize<_i6c4ixgd.LessonKey>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_ixnq1vqq.GameScore>) {
+      return (data as List)
+              .map((e) => deserialize<_ixnq1vqq.GameScore>(e))
+              .toList()
+          as T;
     }
     final modules = deserializationMetadata.modulesForDeserialization(
       t,
@@ -98,7 +431,15 @@ class Protocol extends _is.DatabaseSerializationManager
 
   static String? getClassNameForType(Type type) {
     return switch (type) {
+      _ie0mydae.VoxoraException => 'VoxoraException',
+      _iq93n39m.GameMode => 'GameMode',
+      _irdrhpvw.GameScore => 'GameScore',
       _izw8z7ou.Greeting => 'Greeting',
+      _i7nhryvy.LearnProgress => 'LearnProgress',
+      _i6c4ixgd.LessonKey => 'LessonKey',
+      _isriccps.PracticeAttempt => 'PracticeAttempt',
+      _isac0jmk.BrushType => 'BrushType',
+      _is1pfa97.StudioPreference => 'StudioPreference',
       _ => null,
     };
   }
@@ -113,8 +454,24 @@ class Protocol extends _is.DatabaseSerializationManager
     }
 
     switch (data) {
+      case _ie0mydae.VoxoraException():
+        return 'VoxoraException';
+      case _iq93n39m.GameMode():
+        return 'GameMode';
+      case _irdrhpvw.GameScore():
+        return 'GameScore';
       case _izw8z7ou.Greeting():
         return 'Greeting';
+      case _i7nhryvy.LearnProgress():
+        return 'LearnProgress';
+      case _i6c4ixgd.LessonKey():
+        return 'LessonKey';
+      case _isriccps.PracticeAttempt():
+        return 'PracticeAttempt';
+      case _isac0jmk.BrushType():
+        return 'BrushType';
+      case _is1pfa97.StudioPreference():
+        return 'StudioPreference';
     }
     className = _iais.Protocol().getClassNameForObject(data);
     if (className != null) {
@@ -141,8 +498,32 @@ class Protocol extends _is.DatabaseSerializationManager
     if (dataClassName is! String) {
       return super.deserializeByClassName(data);
     }
+    if (dataClassName == 'VoxoraException') {
+      return deserialize<_ie0mydae.VoxoraException>(data['data']);
+    }
+    if (dataClassName == 'GameMode') {
+      return deserialize<_iq93n39m.GameMode>(data['data']);
+    }
+    if (dataClassName == 'GameScore') {
+      return deserialize<_irdrhpvw.GameScore>(data['data']);
+    }
     if (dataClassName == 'Greeting') {
       return deserialize<_izw8z7ou.Greeting>(data['data']);
+    }
+    if (dataClassName == 'LearnProgress') {
+      return deserialize<_i7nhryvy.LearnProgress>(data['data']);
+    }
+    if (dataClassName == 'LessonKey') {
+      return deserialize<_i6c4ixgd.LessonKey>(data['data']);
+    }
+    if (dataClassName == 'PracticeAttempt') {
+      return deserialize<_isriccps.PracticeAttempt>(data['data']);
+    }
+    if (dataClassName == 'BrushType') {
+      return deserialize<_isac0jmk.BrushType>(data['data']);
+    }
+    if (dataClassName == 'StudioPreference') {
+      return deserialize<_is1pfa97.StudioPreference>(data['data']);
     }
     if (dataClassName.startsWith('serverpod_auth_idp.')) {
       return _iais.Protocol().deserializeByClassName({
@@ -189,6 +570,14 @@ class Protocol extends _is.DatabaseSerializationManager
       if (table != null) {
         return table;
       }
+    }
+    switch (t) {
+      case _irdrhpvw.GameScore:
+        return _irdrhpvw.GameScore.t;
+      case _isriccps.PracticeAttempt:
+        return _isriccps.PracticeAttempt.t;
+      case _is1pfa97.StudioPreference:
+        return _is1pfa97.StudioPreference.t;
     }
     return null;
   }
